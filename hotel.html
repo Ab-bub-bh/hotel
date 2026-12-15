@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a2f28">
+<title>ABHI — A Premium Hotel</title>
+<meta name="description" content="ABHI — a premium hotel with refined rooms, fine dining, and warm hospitality. Explore rooms, facilities, gallery and contact details.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="preload" as="image"
+      href="https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&fit=crop&w=1800&q=85">
+
+<script>document.documentElement.classList.add('js');</script>
+
+<style>
+/* =========================================================
+   01. Design tokens
+   ========================================================= */
+:root {
+  --forest:       #1a2f28;
+  --forest-deep:  #0d1815;
+  --forest-soft:  #26423a;
+  --gold:         #c2a56a;
+  --gold-soft:    #d4bb87;
+  --gold-dark:    #9c8049;
+
+  --gold-cta:       #8b6b3a;
+  --gold-cta-hover: #b88b3f;
+
+  --ivory:        #fbf9f5;
+  --ivory-2:      #f4eee3;
+  --white:        #ffffff;
+
+  --ink:          #1a1a1a;
+  --ink-soft:     #3a3a3a;
+  --muted:        #736b62;
+  --line:         #e6dfd2;
+  --line-soft:    #efe9dd;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body:    "Jost", system-ui, -apple-system, "Segoe UI", Roboto,
+                  "Helvetica Neue", Arial, sans-serif;
+
+  --container: 1240px;
+  --header-h: 84px;
+  --radius-sm: 6px;
+  --radius: 14px;
+  --radius-lg: 24px;
+
+  --shadow-sm: 0 2px 12px rgba(15, 24, 21, 0.06);
+  --shadow-md: 0 16px 40px rgba(15, 24, 21, 0.10);
+  --shadow-lg: 0 32px 72px rgba(15, 24, 21, 0.18);
+}
+
+/* =========================================================
+   02. Reset & base
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p, dl, dd, figure, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--forest);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+a:focus-visible,
+button:focus-visible,
+.slider-viewport:focus-visible,
+.hero-carousel-dots button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+
+::selection { background: var(--gold); color: var(--forest-deep); }
+
+/* =========================================================
+   03. Layout helpers
+   ========================================================= */
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.section { padding-block: clamp(64px, 9vw, 128px); }
+.section--ivory { background: var(--ivory); }
+.section--white { background: var(--white); }
+.section--forest { background: var(--forest); color: rgba(255,255,255,0.86); }
+.section--forest h2, .section--forest h3 { color: #fff; }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  display: inline-block;
+}
+.section--forest .eyebrow { color: var(--gold); }
+.section--forest .eyebrow::before { background: var(--gold); }
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin-top: 0.9rem;
+  font-weight: 500;
+}
+
+.section-lead {
+  margin-top: 1.1rem;
+  color: var(--muted);
+  max-width: 60ch;
+  font-weight: 300;
+  font-size: 1.05rem;
+}
+.section--forest .section-lead { color: rgba(255,255,255,0.72); }
+
+.section-head { margin-bottom: clamp(2.4rem, 5vw, 4rem); }
+.section-head.center { text-align: center; }
+.section-head.center .eyebrow { justify-content: center; }
+.section-head.center .section-lead { margin-inline: auto; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--forest);
+  color: #fff;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0 0 8px 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.skip-link:focus { left: 0; }
+
+/* =========================================================
+   04. Buttons — PRIMARY = forest green
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1rem 2.2rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease,
+              border-color 0.3s ease, transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--forest);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(26, 47, 40, 0.28),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.btn-primary::after {
+  content: "→";
+  display: inline-block;
+  font-size: 1em;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+.btn-primary:hover {
+  background: var(--forest-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(26, 47, 40, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.btn-primary:hover::after { transform: translateX(4px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-outline {
+  border: 1px solid var(--forest);
+  color: var(--forest);
+  background: transparent;
+}
+.btn-outline:hover {
+  background: var(--forest);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   05. Header & navigation
+   ========================================================= */
+.site-header {
+  --nav-fg: var(--forest);
+  --nav-fg-soft: var(--ink-soft);
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  background: transparent;
+  transition: background 0.4s ease, box-shadow 0.4s ease,
+              backdrop-filter 0.4s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(251, 249, 245, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 var(--line), 0 8px 32px rgba(15, 24, 21, 0.06);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--nav-fg);
+  transition: color 0.3s ease;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--gold-dark);
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--forest);
+}
+
+.brand-sub {
+  font-size: 0.6rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-top: 3px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.primary-nav ul { display: flex; gap: 2.2rem; align-items: center; }
+
+.primary-nav a {
+  position: relative;
+  display: inline-block;
+  padding: 0.4rem 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--nav-fg-soft);
+  transition: color 0.3s ease;
+}
+.primary-nav a:hover { color: var(--forest); }
+
+.primary-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.primary-nav a:hover::after,
+.primary-nav a:focus-visible::after { transform: scaleX(1); }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 44px;
+  height: 44px;
+  padding: 12px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.nav-toggle:hover { background: rgba(26, 47, 40, 0.08); }
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--forest);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
+
+/* =========================================================
+   06. Hero
+   ========================================================= */
+.hero {
+  background: linear-gradient(180deg, var(--ivory) 0%, #f7f2e9 100%);
+  padding-top: calc(var(--header-h) + 0.5rem);
+  padding-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 55%;
+  height: 100%;
+  background: radial-gradient(ellipse at top right,
+    rgba(194, 165, 106, 0.07) 0%,
+    rgba(194, 165, 106, 0) 65%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: start;
+  padding-block: 0;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 560px;
+  align-self: center;
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.hero-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+  display: inline-block;
+}
+
+.hero-title {
+  margin-top: 1.3rem;
+  font-size: clamp(2.8rem, 5.8vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+  line-height: 1.03;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-dark);
+  font-weight: 400;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  padding-top: 1.75rem;
+  position: relative;
+}
+.hero-actions::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-text {
+  margin-top: 2rem;
+  max-width: 48ch;
+  color: var(--muted);
+  font-weight: 300;
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+
+.hero-stats {
+  position: relative;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+  max-width: 480px;
+}
+.hero-stats::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 44px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.hero-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-right: 1rem;
+  border-right: 1px solid var(--line);
+}
+.hero-stats li:last-child { border-right: 0; padding-right: 0; }
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: var(--forest);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.stat-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 500;
+}
+
+.hero-image {
+  position: relative;
+  align-self: start;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4 / 5;
+  max-height: min(calc(100svh - var(--header-h) - 2.5rem), 680px);
+  min-height: 460px;
+  background: var(--ivory-2);
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: calc(var(--radius-lg) - 8px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-carousel-track {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-carousel-track img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.2s ease, transform 6s ease;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.hero-carousel-track img.is-active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.hero-image-note {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.hero-image-note .note-line {
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+
+.hero-image-badge {
+  position: absolute;
+  left: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 10px;
+  padding: 0.5rem 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.badge-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gold-cta);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.badge-title {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.hero-carousel-dots {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem;
+  background: rgba(13, 24, 21, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 999px;
+}
+
+.hero-carousel-dots button {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s ease, width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-carousel-dots button:hover { background: rgba(255, 255, 255, 0.85); }
+
+.hero-carousel-dots button.is-active {
+  background: #fff;
+  width: 20px;
+  border-radius: 4px;
+}
+
+/* =========================================================
+   07. Auto-scrolling photo stream
+   ========================================================= */
+.showcase { overflow: hidden; }
+
+.slider-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  padding-block: 8px;
+}
+.slider-viewport::-webkit-scrollbar { display: none; }
+
+.slider-track {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  padding-inline: clamp(20px, 5vw, 60px);
+}
+
+.slider-slide {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(280px, 32vw, 440px);
+  height: clamp(200px, 22vw, 290px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--forest-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.slider-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.slider-slide:hover img { transform: scale(1.06); }
+
+.slider-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(13, 24, 21, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* =========================================================
+   08. About
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.about-media {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 4 / 5;
+  background: var(--ivory-2);
+}
+.about-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+.about-media:hover img { transform: scale(1.04); }
+
+.about-media-badge {
+  position: absolute;
+  left: 1.2rem;
+  bottom: 1.2rem;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.about-media-badge .badge-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold-cta);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.7rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.about-media-badge .badge-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--forest);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.about-copy p { margin-top: 1.2rem; color: var(--muted); font-weight: 300; font-size: 1.02rem; }
+.about-copy p:first-of-type { margin-top: 1.4rem; }
+
+.about-list {
+  margin-top: 2.2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.about-list li { display: flex; flex-direction: column; gap: 0.2rem; }
+.about-list .k {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 500;
+}
+.about-list .v {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--forest);
+  font-weight: 500;
+}
+
+/* =========================================================
+   09. Rooms
+   ========================================================= */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.room-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+  border: 1px solid var(--line-soft);
+}
+.room-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+}
+
+.room-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ivory-2);
+}
+.room-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+.room-card:hover .room-media img { transform: scale(1.06); }
+
+.room-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(8px);
+  color: var(--forest);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+}
+
+.room-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.7rem 1.8rem 1.9rem;
+}
+
+.room-name { font-size: 1.5rem; font-weight: 500; }
+.room-desc { color: var(--muted); font-size: 0.94rem; font-weight: 300; }
+
+.room-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-soft);
+}
+.tag {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.68rem;
+  border-radius: 999px;
+  background: var(--ivory-2);
+  color: var(--forest-soft);
+  font-weight: 500;
+}
+
+/* =========================================================
+   10. Facilities
+   ========================================================= */
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+}
+
+.facility {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 2rem 1.8rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.facility:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.facility-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(26, 47, 40, 0.10);
+  color: var(--forest);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+.facility:hover .facility-icon {
+  background: var(--forest);
+  color: #fff;
+}
+.facility-icon svg { width: 26px; height: 26px; }
+
+.facility-title { font-size: 1.18rem; font-weight: 500; }
+.facility-text { color: var(--muted); font-size: 0.92rem; font-weight: 300; }
+
+/* =========================================================
+   11. Gallery
+   ========================================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 240px;
+  gap: 14px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ivory-2);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease, filter 0.8s ease;
+}
+.gallery-item:hover img { transform: scale(1.08); filter: brightness(0.9); }
+
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(2) { grid-column: span 2; }
+.gallery-item:nth-child(3) { grid-column: span 1; }
+.gallery-item:nth-child(4) { grid-column: span 1; }
+.gallery-item:nth-child(5) { grid-column: span 2; }
+.gallery-item:nth-child(6) { grid-column: span 2; }
+
+/* =========================================================
+   12. Contact
+   ========================================================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: stretch;
+}
+
+.contact-info { display: flex; flex-direction: column; justify-content: center; }
+
+.contact-list {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+.contact-list > div {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 1.2rem;
+  align-items: baseline;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.contact-list > div:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.contact-list dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 500;
+}
+.contact-list dd {
+  font-size: 1rem;
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.contact-list dd a { transition: color 0.25s ease; }
+.contact-list dd a:hover { color: var(--gold-dark); }
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2.4rem;
+}
+
+.map-wrap {
+  min-height: 420px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--ivory-2);
+  box-shadow: var(--shadow-sm);
+}
+.map-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 0;
+  filter: saturate(0.9) contrast(1.02);
+}
+
+/* =========================================================
+   13. Footer
+   ========================================================= */
+.site-footer {
+  background: var(--forest-deep);
+  color: rgba(255, 255, 255, 0.7);
+  padding-block: clamp(56px, 7vw, 88px) 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  margin-bottom: 1.2rem;
+}
+.footer-brand .brand-mark { border-color: var(--gold); color: var(--gold); }
+.footer-brand .brand-name { color: #fff; }
+
+.footer-text {
+  font-size: 0.94rem;
+  max-width: 40ch;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.site-footer h4 {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 1.4rem;
+}
+
+.footer-links { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.site-footer a {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.94rem;
+  transition: color 0.25s ease;
+  font-weight: 300;
+}
+.site-footer a:hover { color: var(--gold); }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   14. Reveal animation
+   ========================================================= */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* =========================================================
+   15. Responsive
+   ========================================================= */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+    padding-block: 0;
+  }
+
+  .hero-image {
+    order: -1;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    justify-self: center;
+    align-self: center;
+    aspect-ratio: 16 / 11;
+    max-height: 45vh;
+    min-height: 220px;
+    border-radius: 22px;
+    box-shadow: var(--shadow-md);
+  }
+  .hero-image::after { display: none; }
+  .hero-image-note { display: none; }
+
+  .hero-copy {
+    align-items: center;
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+    align-self: auto;
+  }
+
+  .hero-eyebrow { justify-content: center; }
+
+  .hero-actions {
+    justify-content: center;
+    padding-top: 1.5rem;
+    margin-top: 1.25rem;
+    width: 100%;
+  }
+  .hero-actions::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hero-text { text-align: center; margin-inline: auto; }
+  .hero-stats { margin-inline: auto; }
+
+  .about-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+  .about-media { aspect-ratio: 16 / 10; max-height: 520px; }
+  .rooms-grid,
+  .facilities-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+@media (max-width: 900px) {
+  .nav-toggle { display: flex; }
+
+  .primary-nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0; right: 0;
+    max-height: 0;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    border-top: 1px solid var(--line);
+    transition: max-height 0.4s ease;
+  }
+  .primary-nav.is-open { max-height: 480px; }
+
+  .primary-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1.5rem 1.5rem;
+    align-items: stretch;
+  }
+  .primary-nav li { border-bottom: 1px solid var(--line-soft); }
+  .primary-nav li:last-child { border-bottom: 0; }
+
+  .primary-nav a {
+    display: block;
+    width: 100%;
+    padding: 1rem 0;
+    color: var(--forest);
+    font-size: 0.78rem;
+  }
+  .primary-nav a::after { display: none; }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 200px;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .gallery-item:nth-child(2),
+  .gallery-item:nth-child(5),
+  .gallery-item:nth-child(6) { grid-column: span 1; }
+  .gallery-item:nth-child(3),
+  .gallery-item:nth-child(4) { grid-column: span 1; }
+}
+
+@media (max-width: 640px) {
+  :root { --header-h: 72px; }
+
+  .brand-mark { width: 38px; height: 38px; font-size: 1.05rem; }
+  .brand-name { font-size: 1rem; }
+
+  .hero-title { font-size: clamp(2.2rem, 8.5vw, 3rem); }
+  .hero-text { font-size: 1rem; }
+  .hero-image { aspect-ratio: 4 / 3; max-height: 40vh; min-height: 200px; }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+  .hero-actions .btn { width: 100%; }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    max-width: 100%;
+  }
+  .hero-stats li { padding-right: 0.6rem; }
+  .stat-value { font-size: 1.4rem; }
+  .stat-label { font-size: 0.58rem; letter-spacing: 0.16em; }
+
+  .hero-image-badge { left: 0.85rem; bottom: 0.85rem; padding: 0.4rem 0.65rem; gap: 0.4rem; }
+  .hero-image-badge .badge-icon { width: 22px; height: 22px; font-size: 0.72rem; }
+  .hero-image-badge .badge-title { font-size: 0.7rem; }
+
+  .hero-carousel-dots {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.35rem 0.55rem;
+    gap: 0.3rem;
+  }
+  .hero-carousel-dots button { width: 6px; height: 6px; }
+  .hero-carousel-dots button.is-active { width: 16px; }
+
+  .about-media-badge { left: 0.9rem; bottom: 0.9rem; padding: 0.35rem 0.6rem; }
+  .about-media-badge .badge-mark { width: 18px; height: 18px; font-size: 0.6rem; }
+  .about-media-badge .badge-label { font-size: 0.62rem; letter-spacing: 0.1em; }
+
+  .rooms-grid,
+  .facilities-grid { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+  .about-list { grid-template-columns: 1fr; gap: 1rem; }
+
+  .contact-list > div {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+
+  .map-wrap, .map-frame { min-height: 320px; }
+
+  .slider-track { gap: 16px; padding-inline: 20px; }
+  .slider-slide { width: clamp(240px, 78vw, 320px); height: clamp(180px, 56vw, 230px); }
+
+  .gallery-grid { grid-auto-rows: 170px; gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
+  .room-card, .facility, .gallery-item img, .room-media img, .slider-slide img,
+  .hero-image img, .about-media img { transition: none; }
+  .hero-carousel-track img { transition: opacity 0.3s ease; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+
+    <a class="brand" href="#home" aria-label="ABHI — home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-text">
+        <span class="brand-name">ABHI</span>
+        <span class="brand-sub">Hotel &amp; Retreat</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+
+      <div class="hero-copy reveal">
+        <p class="hero-eyebrow">Boutique Hotel · City Centre</p>
+        <h1 class="hero-title">
+          A refined stay,<br>
+          <em>thoughtfully designed</em>
+        </h1>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#rooms">Explore Rooms</a>
+          <a class="btn btn-outline" href="#contact">Get in Touch</a>
+        </div>
+
+        <p class="hero-text">
+          An intimate hotel with quiet rooms, warm hospitality and evenings
+          that linger. Built for rest — and for the kind of stay you
+          remember long after you check out.
+        </p>
+
+        <ul class="hero-stats">
+          <li>
+            <span class="stat-value">42</span>
+            <span class="stat-label">Suites</span>
+          </li>
+          <li>
+            <span class="stat-value">5.0</span>
+            <span class="stat-label">Rating</span>
+          </li>
+          <li>
+            <span class="stat-value">24h</span>
+            <span class="stat-label">Reception</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- HERO IMAGE CAROUSEL — auto-change every 3.5s -->
+      <div class="hero-image reveal" data-carousel
+           role="region" aria-label="ABHI — hotel photographs slideshow">
+        <div class="hero-carousel-track">
+          <img class="is-active"
+               src="https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&fit=crop&w=1800&q=85"
+               alt="ABHI — hotel exterior, daytime view"
+               fetchpriority="high" decoding="async">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1800&q=85"
+               alt="ABHI — hotel pool terrace, daytime"
+               loading="lazy" decoding="async">
+          <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1800&q=85"
+               alt="ABHI — hotel building, daytime view"
+               loading="lazy" decoding="async">
+        </div>
+
+        <div class="hero-image-note" aria-hidden="true">
+          <span class="note-line"></span>
+          <span class="note-text">Best Rated</span>
+        </div>
+
+        <div class="hero-image-badge">
+          <span class="badge-icon" aria-hidden="true">★</span>
+          <span class="badge-title">Signature Stay</span>
+        </div>
+
+        <div class="hero-carousel-dots" role="tablist" aria-label="Select photo">
+          <button type="button" class="is-active" aria-label="Show photo 1" aria-current="true" data-slide="0"></button>
+          <button type="button" aria-label="Show photo 2" data-slide="1"></button>
+          <button type="button" aria-label="Show photo 3" data-slide="2"></button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= AUTO-SCROLLING PHOTO STREAM ================= -->
+  <section class="section section--forest showcase" id="showcase"
+           aria-label="Hotel photo stream">
+    <div class="container">
+      <div class="section-head center reveal">
+        <p class="eyebrow">Hotel Photos</p>
+        <h2 class="section-title">Around the Hotel</h2>
+        <p class="section-lead">
+          A look inside — rooms, lounge and the spaces that frame your stay.
+        </p>
+      </div>
+    </div>
+
+    <div class="slider-viewport" id="sliderViewport" tabindex="0"
+         role="region" aria-label="Auto-scrolling hotel photographs">
+      <div class="slider-track" id="sliderTrack"></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section section--white" id="about">
+    <div class="container about-grid">
+
+      <div class="about-media reveal">
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1400&q=85"
+             alt="ABHI — hotel terrace" loading="lazy" decoding="async">
+        <div class="about-media-badge">
+          <span class="badge-mark" aria-hidden="true">✦</span>
+          <span class="badge-label">Signature Stay</span>
+        </div>
+      </div>
+
+      <div class="about-copy reveal">
+        <p class="eyebrow">About the hotel</p>
+        <h2 class="section-title">A quiet retreat,<br>thoughtfully designed</h2>
+
+        <p>
+          Set in a quiet corner of the city, the hotel is designed for slow
+          mornings and long evenings. Every room opens to a view and every
+          detail is tuned for comfort.
+        </p>
+        <p>
+          From the wood-panelled lounge to the in-house kitchen, the property
+          pairs warm local craftsmanship with the small refinements of a
+          modern hotel.
+        </p>
+
+        <ul class="about-list">
+          <li><span class="k">Check-in</span><span class="v">12:00 PM</span></li>
+          <li><span class="k">Check-out</span><span class="v">11:00 AM</span></li>
+          <li><span class="k">Location</span><span class="v">City Centre</span></li>
+          <li><span class="k">Reception</span><span class="v">24 Hours</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ROOMS ================= -->
+  <section class="section section--ivory" id="rooms">
+    <div class="container">
+
+      <div class="section-head center reveal">
+        <p class="eyebrow">Accommodation</p>
+        <h2 class="section-title">Rooms &amp; Suites</h2>
+        <p class="section-lead">
+          A small collection of rooms, each designed for a restful stay.
+        </p>
+      </div>
+
+      <div class="rooms-grid">
+
+        <article class="room-card reveal">
+          <div class="room-media">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85"
+                 alt="Deluxe room interior" loading="lazy" decoding="async">
+            <span class="room-badge">Deluxe</span>
+          </div>
+          <div class="room-body">
+            <h3 class="room-name">Deluxe Room</h3>
+            <p class="room-desc">
+              A warm room with a private balcony, king bed and garden-facing
+              windows. Ideal for a short, quiet stay.
+            </p>
+            <ul class="room-tags">
+              <li class="tag">King Bed</li>
+              <li class="tag">Balcony</li>
+              <li class="tag">Garden View</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="room-card reveal">
+          <div class="room-media">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85"
+                 alt="Family room interior" loading="lazy" decoding="async">
+            <span class="room-badge">Family</span>
+          </div>
+          <div class="room-body">
+            <h3 class="room-name">Family Room</h3>
+            <p class="room-desc">
+              Two connected bedrooms, a shared lounge and a large terrace —
+              built for families travelling together.
+            </p>
+            <ul class="room-tags">
+              <li class="tag">Sleeps 4</li>
+              <li class="tag">Terrace</li>
+              <li class="tag">Lounge</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="room-card reveal">
+          <div class="room-media">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85"
+                 alt="Signature suite interior" loading="lazy" decoding="async">
+            <span class="room-badge">Signature</span>
+          </div>
+          <div class="room-body">
+            <h3 class="room-name">Signature Suite</h3>
+            <p class="room-desc">
+              The largest suite in the house — a private fireplace, deep tub,
+              and a wraparound view of the city skyline.
+            </p>
+            <ul class="room-tags">
+              <li class="tag">Fireplace</li>
+              <li class="tag">Deep Tub</li>
+              <li class="tag">Suite</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FACILITIES ================= -->
+  <section class="section section--white" id="facilities">
+    <div class="container">
+
+      <div class="section-head center reveal">
+        <p class="eyebrow">Amenities</p>
+        <h2 class="section-title">Hotel Facilities</h2>
+        <p class="section-lead">
+          Thoughtful essentials that make the stay effortless.
+        </p>
+      </div>
+
+      <div class="facilities-grid">
+
+        <article class="facility reveal">
+          <div class="facility-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 8.5a15 15 0 0 1 20 0"/>
+              <path d="M5.5 12a10 10 0 0 1 13 0"/>
+              <path d="M9 15.5a5 5 0 0 1 6 0"/>
+              <circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <h3 class="facility-title">Free Wi-Fi</h3>
+          <p class="facility-text">Reliable internet in every room and common area.</p>
+        </article>
+
+        <article class="facility reveal">
+          <div class="facility-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <path d="M9.5 17V7.5h3.2a3 3 0 0 1 0 6H9.5"/>
+            </svg>
+          </div>
+          <h3 class="facility-title">Free Parking</h3>
+          <p class="facility-text">Secure on-site parking for all guests.</p>
+        </article>
+
+        <article class="facility reveal">
+          <div class="facility-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 3v5a2 2 0 0 0 4 0V3"/>
+              <path d="M9 8v13"/>
+              <path d="M16 3c1.7 1.5 2.5 3.6 2.5 6 0 1.7-.8 2.8-2 3.4V21"/>
+            </svg>
+          </div>
+          <h3 class="facility-title">In-House Restaurant</h3>
+          <p class="facility-text">Local and continental dishes, all day.</p>
+        </article>
+
+        <article class="facility reveal">
+          <div class="facility-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 19l6-11 4 7 3-4 5 8z"/>
+              <circle cx="17.5" cy="6.5" r="1.8"/>
+            </svg>
+          </div>
+          <h3 class="facility-title">City View</h3>
+          <p class="facility-text">Rooms and terraces with a view of the skyline.</p>
+        </article>
+
+        <article class="facility reveal">
+          <div class="facility-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 17a8 8 0 0 1 16 0"/>
+              <path d="M2.5 17h19"/>
+              <path d="M12 9V7.2"/>
+              <circle cx="12" cy="5.8" r="1.2"/>
+            </svg>
+          </div>
+          <h3 class="facility-title">Room Service</h3>
+          <p class="facility-text">Food and essentials delivered to your room.</p>
+        </article>
+
+        <article class="facility reveal">
+          <div class="facility-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3s5 5.2 5 9a5 5 0 0 1-10 0c0-3.8 5-9 5-9z"/>
+              <path d="M9.6 14.4c.2 1.3 1.2 2.2 2.4 2.2"/>
+            </svg>
+          </div>
+          <h3 class="facility-title">Hot Water</h3>
+          <p class="facility-text">Hot water in all bathrooms, all day.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section class="section section--ivory" id="gallery">
+    <div class="container">
+
+      <div class="section-head center reveal">
+        <p class="eyebrow">Gallery</p>
+        <h2 class="section-title">Hotel Gallery</h2>
+        <p class="section-lead">
+          A closer look at the property and its surroundings.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1600&q=85"
+               alt="Hotel exterior, daytime view" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85"
+               alt="Guest room with city view" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=85"
+               alt="Hotel pool area" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85"
+               alt="Hotel bed detail" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1600&q=85"
+               alt="Hotel room interior" loading="lazy" decoding="async">
+        </figure>
+        <figure class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=85"
+               alt="Hotel resort exterior" loading="lazy" decoding="async">
+        </figure>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section section--white" id="contact">
+    <div class="container">
+
+      <div class="section-head center reveal">
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-title">Contact &amp; Location</h2>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal">
+          <dl class="contact-list">
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+910000000000">+91 00000 00000</a></dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>Your Hotel Address, City, State, PIN</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:info@abhi.com">info@abhi.com</a></dd>
+            </div>
+          </dl>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="tel:+910000000000">Call the Hotel</a>
+            <a class="btn btn-outline"
+               href="https://wa.me/910000000000"
+               target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="map-wrap reveal">
+          <iframe class="map-frame"
+                  title="ABHI location on Google Maps"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=Your+Hotel+Address&output=embed">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <a class="footer-brand" href="#home" aria-label="ABHI — home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-name">ABHI</span>
+        </a>
+        <p class="footer-text">
+          A refined hotel — quiet rooms, warm hospitality and evenings that
+          stay with you long after you check out.
+        </p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h4>Reach Us</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+          <li><a href="mailto:info@abhi.com">info@abhi.com</a></li>
+          <li>Your Hotel Address, City, State, PIN</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2025</span> ABHI. All rights reserved.</span>
+      <span>Boutique Hotel &middot; City Centre</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   01. IMAGE CONFIGURATION — PHOTO STREAM
+   ========================================================= */
+const hotelImages = [
+  "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1400&q=85",
+  "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85",
+  "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1400&q=85",
+  "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85",
+  "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=85",
+  "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=85",
+  "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85",
+  "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=85"
+];
+
+/* =========================================================
+   02. HERO CAROUSEL — auto-change every 3.5s
+   ========================================================= */
+(function initHeroCarousel() {
+  const carousel = document.querySelector("[data-carousel]");
+  if (!carousel) return;
+
+  const images = Array.from(carousel.querySelectorAll(".hero-carousel-track img"));
+  const dots = Array.from(carousel.querySelectorAll(".hero-carousel-dots button"));
+
+  if (images.length < 2) return;
+
+  const INTERVAL = 3500;
+  let current = 0;
+  let timer = null;
+  let paused = false;
+
+  function show(index) {
+    current = ((index % images.length) + images.length) % images.length;
+    images.forEach((img, i) => img.classList.toggle("is-active", i === current));
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-current", active ? "true" : "false");
+    });
+  }
+
+  function start() {
+    stop();
+    timer = setInterval(() => {
+      if (!paused) show(current + 1);
+    }, INTERVAL);
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  carousel.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") { paused = true; stop(); }
+  });
+  carousel.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "mouse") { paused = false; start(); }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else if (!paused) start();
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      show(i);
+      stop();
+      if (!paused) start();
+    });
+  });
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!reduce.matches) start();
+
+  show(0);
+})();
+
+/* =========================================================
+   03. AUTO-SCROLLING PHOTO STREAM
+   ========================================================= */
+(function initPhotoStream() {
+  const viewport = document.getElementById("sliderViewport");
+  const track = document.getElementById("sliderTrack");
+  if (!viewport || !track) return;
+  if (!Array.isArray(hotelImages) || hotelImages.length === 0) return;
+
+  const SPEED = 0.6;
+  const DRIFT_LIMIT = 1.5;
+
+  let halfWidth = 0;
+  let position = 0;
+  let lastSet = -1;
+  let paused = false;
+  let lastTime = performance.now();
+
+  function createSlide(src) {
+    const slide = document.createElement("div");
+    slide.className = "slider-slide";
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Hotel photograph";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.draggable = false;
+    slide.appendChild(img);
+    return slide;
+  }
+
+  function build() {
+    track.replaceChildren();
+
+    hotelImages.forEach((src) => track.appendChild(createSlide(src)));
+
+    let guard = 0;
+    while (track.scrollWidth < viewport.clientWidth && guard < 8) {
+      hotelImages.forEach((src) => track.appendChild(createSlide(src)));
+      guard += 1;
+    }
+
+    Array.from(track.children).forEach((node) => {
+      const clone = node.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.querySelectorAll("img").forEach((img) => { img.alt = ""; });
+      track.appendChild(clone);
+    });
+
+    halfWidth = track.scrollWidth / 2;
+    position = 0;
+    lastSet = -1;
+    viewport.scrollLeft = 0;
+  }
+
+  function frame(now) {
+    const delta = Math.min(now - lastTime, 64);
+    lastTime = now;
+
+    const current = viewport.scrollLeft;
+    if (lastSet >= 0 && Math.abs(current - lastSet) > DRIFT_LIMIT) {
+      position = current;
+    }
+
+    if (paused) {
+      position = current;
+      lastSet = current;
+    } else if (halfWidth > 0) {
+      position += SPEED * (delta / 16.67);
+      if (position >= halfWidth) position -= halfWidth;
+      if (position < 0) position += halfWidth;
+      viewport.scrollLeft = position;
+      lastSet = position;
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  viewport.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") paused = true;
+  });
+  viewport.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") paused = false;
+  });
+
+  let resumeTimer = null;
+
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch") {
+      clearTimeout(resumeTimer);
+      paused = true;
+    }
+  });
+
+  const scheduleResume = (event) => {
+    if (event.pointerType !== "touch") return;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => { paused = false; }, 1200);
+  };
+
+  viewport.addEventListener("pointerup", scheduleResume);
+  viewport.addEventListener("pointercancel", scheduleResume);
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (viewport.clientWidth > halfWidth) build();
+    }, 250);
+  });
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduceMotion.matches) paused = true;
+  reduceMotion.addEventListener("change", (event) => {
+    paused = event.matches;
+  });
+
+  build();
+  requestAnimationFrame(frame);
+})();
+
+/* =========================================================
+   04. MOBILE NAVIGATION
+   ========================================================= */
+(function initMobileNav() {
+  const toggle = document.getElementById("navToggle");
+  const nav = document.getElementById("primaryNav");
+  if (!toggle || !nav) return;
+
+  function setOpen(open) {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  toggle.addEventListener("click", () => {
+    setOpen(!nav.classList.contains("is-open"));
+  });
+
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+})();
+
+/* =========================================================
+   05. HEADER SCROLL STATE
+   ========================================================= */
+(function initHeader() {
+  const header = document.getElementById("siteHeader");
+  if (!header) return;
+
+  function update() {
+    header.classList.toggle("is-scrolled", window.scrollY > 40);
+  }
+
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+})();
+
+/* =========================================================
+   06. REVEAL ON SCROLL
+   ========================================================= */
+(function initReveal() {
+  const elements = document.querySelectorAll(".reveal");
+  if (elements.length === 0) return;
+
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  elements.forEach((el) => observer.observe(el));
+})();
+
+/* =========================================================
+   07. FOOTER YEAR
+   ========================================================= */
+(function initMisc() {
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
